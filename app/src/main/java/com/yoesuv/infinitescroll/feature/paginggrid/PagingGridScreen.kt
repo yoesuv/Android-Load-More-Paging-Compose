@@ -2,6 +2,7 @@ package com.yoesuv.infinitescroll.feature.paginggrid
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,6 +16,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -89,10 +91,19 @@ fun PagingGridScreen(
                                     .padding(16.dp),
                             contentAlignment = Alignment.Center,
                         ) {
-                            Text(
-                                "Error loading posts",
-                                color = MaterialTheme.colorScheme.error,
-                            )
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text(
+                                    text =
+                                        pagingItems.loadState.refresh.let { state ->
+                                            (state as? LoadState.Error)?.error?.message
+                                                ?: "Error loading posts"
+                                        },
+                                    color = MaterialTheme.colorScheme.error,
+                                )
+                                TextButton(onClick = { pagingItems.retry() }) {
+                                    Text("Retry")
+                                }
+                            }
                         }
                     }
                 }
@@ -127,10 +138,19 @@ fun PagingGridScreen(
                                     .padding(16.dp),
                             contentAlignment = Alignment.Center,
                         ) {
-                            Text(
-                                "Error loading more posts",
-                                color = MaterialTheme.colorScheme.error,
-                            )
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text(
+                                    text =
+                                        pagingItems.loadState.append.let { state ->
+                                            (state as? LoadState.Error)?.error?.message
+                                                ?: "Error loading more posts"
+                                        },
+                                    color = MaterialTheme.colorScheme.error,
+                                )
+                                TextButton(onClick = { pagingItems.retry() }) {
+                                    Text("Retry")
+                                }
+                            }
                         }
                     }
                 }
