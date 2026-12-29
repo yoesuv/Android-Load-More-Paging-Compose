@@ -14,7 +14,7 @@ class PostApiService(
     private val client: HttpClient = AppHttpClient.client,
 ) {
     companion object {
-        private const val POSTS_ENDPOINT = "$BASE_URL/posts"
+        private const val POSTS_ENDPOINT = "${BASE_URL}posts"
 
         // Default pagination parameters
         private const val DEFAULT_PAGE = 1
