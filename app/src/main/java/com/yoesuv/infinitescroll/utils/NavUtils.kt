@@ -13,14 +13,7 @@ inline fun <reified T : Any> createSerializableNavType(
     customJson: Json = Json, // Allow providing a custom Json instance if needed
 ): NavType<T> {
     return object : NavType<T>(isNullableAllowed = isNullableAllowed) {
-        // Get the KSerializer for type T. This requires T to be serializable.
-        // For non-primitive types, the compiler generates a .serializer() extension
-        // or it can be found in a companion object.
-        // For this to work best, T should have a publicly accessible serializer.
-        // Using currentReifiedTypeSerializer() might be more robust if available
-        // or you might need to pass the serializer explicitly if reification doesn't always find it.
-        // However, for most common cases with @Serializable data classes, this should work.
-        val serializer: KSerializer<T> = customJson.serializersModule.serializer() // Or a more direct way if possible
+        val serializer: KSerializer<T> = customJson.serializersModule.serializer()
 
         override fun get(
             bundle: Bundle,
@@ -45,10 +38,6 @@ inline fun <reified T : Any> createSerializableNavType(
         ) {
             bundle.putString(key, customJson.encodeToString(serializer, value))
         }
-
-        // Optional: override 'name' to be more descriptive if needed, though often not critical
-        // override val name: String
-        //     get() = T::class.java.name // Example name
     }
 }
 
