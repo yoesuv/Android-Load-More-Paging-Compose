@@ -3,4 +3,9 @@
     <string name="pagination_list">Pagination List</string>
     <string name="pagination_grid">Pagination Grid</string>
     <string name="detail_post">Detail Post</string>
+    <string name="post_id">Id : %1$d</string>
+    <string name="back">Back</string>
+    <string name="error_loading_posts">Error loading posts</string>
+    <string name="error_loading_more_posts">Error loading more posts</string>
+    <string name="retry">Retry</string>
 </resources>

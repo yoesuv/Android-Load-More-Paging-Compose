@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -52,18 +51,22 @@ fun PagingGridScreen(
             modifier =
                 Modifier
                     .padding(paddingValues = innerPadding)
-                    .fillMaxSize()
-                    .wrapContentSize(),
+                    .fillMaxSize(),
         ) {
-            items(pagingItems.itemCount) { index ->
+            items(
+                count = pagingItems.itemCount,
+                key = { index -> pagingItems.peek(index)?.id ?: "placeholder_$index" },
+            ) { index ->
                 val post = pagingItems[index]
                 ItemGridPost(
                     post = post,
                     modifier =
-                        Modifier.clickable {
-                            post?.let {
-                                navHost.navigate(AppRoute.DetailPost(it))
+                        if (post != null) {
+                            Modifier.clickable {
+                                navHost.navigate(AppRoute.DetailPost(post))
                             }
+                        } else {
+                            Modifier
                         },
                 )
             }
@@ -96,12 +99,12 @@ fun PagingGridScreen(
                                     text =
                                         pagingItems.loadState.refresh.let { state ->
                                             (state as? LoadState.Error)?.error?.message
-                                                ?: "Error loading posts"
+                                                ?: stringResource(R.string.error_loading_posts)
                                         },
                                     color = MaterialTheme.colorScheme.error,
                                 )
                                 TextButton(onClick = { pagingItems.retry() }) {
-                                    Text("Retry")
+                                    Text(stringResource(R.string.retry))
                                 }
                             }
                         }
@@ -143,12 +146,12 @@ fun PagingGridScreen(
                                     text =
                                         pagingItems.loadState.append.let { state ->
                                             (state as? LoadState.Error)?.error?.message
-                                                ?: "Error loading more posts"
+                                                ?: stringResource(R.string.error_loading_more_posts)
                                         },
                                     color = MaterialTheme.colorScheme.error,
                                 )
                                 TextButton(onClick = { pagingItems.retry() }) {
-                                    Text("Retry")
+                                    Text(stringResource(R.string.retry))
                                 }
                             }
                         }

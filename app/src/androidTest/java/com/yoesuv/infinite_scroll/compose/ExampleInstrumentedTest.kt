@@ -1,4 +1,4 @@
-package com.yoesuv.infinitescroll.compose
+package com.yoesuv.infinite_scroll.compose
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry

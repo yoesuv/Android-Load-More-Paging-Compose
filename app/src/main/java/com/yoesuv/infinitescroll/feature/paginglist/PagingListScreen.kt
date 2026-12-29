@@ -50,15 +50,20 @@ fun PagingListScreen(
                     .padding(paddingValues = innerPadding)
                     .fillMaxSize(),
         ) {
-            items(pagingItems.itemCount) { index ->
+            items(
+                count = pagingItems.itemCount,
+                key = { index -> pagingItems.peek(index)?.id ?: "placeholder_$index" },
+            ) { index ->
                 val post = pagingItems[index]
                 ItemPost(
                     post = post,
                     modifier =
-                        Modifier.clickable {
-                            post?.let {
-                                navHost.navigate(AppRoute.DetailPost(it))
+                        if (post != null) {
+                            Modifier.clickable {
+                                navHost.navigate(AppRoute.DetailPost(post))
                             }
+                        } else {
+                            Modifier
                         },
                 )
                 HorizontalDivider(color = Color.LightGray)
@@ -91,12 +96,12 @@ fun PagingListScreen(
                                 text =
                                     pagingItems.loadState.refresh.let { state ->
                                         (state as? LoadState.Error)?.error?.message
-                                            ?: "Error loading posts"
+                                            ?: stringResource(R.string.error_loading_posts)
                                     },
                                 color = MaterialTheme.colorScheme.error,
                             )
                             TextButton(onClick = { pagingItems.retry() }) {
-                                Text("Retry")
+                                Text(stringResource(R.string.retry))
                             }
                         }
                     }
@@ -138,12 +143,12 @@ fun PagingListScreen(
                                 text =
                                     pagingItems.loadState.append.let { state ->
                                         (state as? LoadState.Error)?.error?.message
-                                            ?: "Error loading more posts"
+                                            ?: stringResource(R.string.error_loading_more_posts)
                                     },
                                 color = MaterialTheme.colorScheme.error,
                             )
                             TextButton(onClick = { pagingItems.retry() }) {
-                                Text("Retry")
+                                Text(stringResource(R.string.retry))
                             }
                         }
                     }
