@@ -5,7 +5,7 @@ plugins {
 }
 
 val appApplicationId = "com.yoesuv.infinite_scroll.compose"
-val appVersionName = "1.0.1"
+val appVersionName = "1.0.2"
 
 base {
     archivesName = "$appApplicationId-v$appVersionName"
