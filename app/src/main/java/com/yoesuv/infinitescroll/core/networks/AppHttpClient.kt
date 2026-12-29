@@ -1,6 +1,7 @@
 package com.yoesuv.infinitescroll.core.networks
 
 import android.util.Log
+import com.yoesuv.infinite_scroll.compose.BuildConfig
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.android.Android
 import io.ktor.client.plugins.ClientRequestException
@@ -48,15 +49,17 @@ object AppHttpClient {
                 )
             }
 
-            // Configure logging for debugging
-            install(Logging) {
-                logger =
-                    object : Logger {
-                        override fun log(message: String) {
-                            Log.d("Ktor", message)
+            // Configure logging for debugging (debug builds only)
+            if (BuildConfig.DEBUG) {
+                install(Logging) {
+                    logger =
+                        object : Logger {
+                            override fun log(message: String) {
+                                Log.d("Ktor", message)
+                            }
                         }
-                    }
-                level = LogLevel.ALL
+                    level = LogLevel.ALL
+                }
             }
 
             // Configure default request headers

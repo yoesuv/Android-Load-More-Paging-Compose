@@ -33,11 +33,8 @@ class ViewModelFactory : ViewModelProvider.Factory {
         }
 
     companion object {
-        private var instance: ViewModelFactory? = null
+        private val factory: ViewModelFactory by lazy { ViewModelFactory() }
 
-        fun getInstance(): ViewModelFactory =
-            instance ?: synchronized(this) {
-                instance ?: ViewModelFactory().also { instance = it }
-            }
+        fun getInstance(): ViewModelFactory = factory
     }
 }

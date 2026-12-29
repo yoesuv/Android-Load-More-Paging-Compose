@@ -6,6 +6,7 @@ import io.ktor.client.plugins.ClientRequestException
 import io.ktor.client.plugins.RedirectResponseException
 import io.ktor.client.plugins.ServerResponseException
 import io.ktor.client.statement.HttpResponse
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flow
@@ -37,6 +38,10 @@ inline fun <reified T> HttpClient.safeRequest(crossinline block: suspend HttpCli
             throw e
         }
     }.catch { e ->
+        // Propagate cancellation so structured concurrency is preserved
+        if (e is CancellationException) {
+            throw e
+        }
         // Handle exceptions outside the main flow to avoid transparency violations
         when (e) {
             is RedirectResponseException -> {

@@ -1,5 +1,6 @@
 package com.yoesuv.infinitescroll.utils
 
+import android.net.Uri
 import android.os.Bundle
 import androidx.navigation.NavType
 import com.yoesuv.infinitescroll.core.models.PostModel
@@ -27,13 +28,14 @@ inline fun <reified T : Any> createSerializableNavType(
         ): T? = bundle.getString(key)?.let { customJson.decodeFromString(serializer, it) }
 
         override fun parseValue(value: String): T {
-            // value is URL-decoded by Navigation framework before reaching here
+            // Navigation framework URL-decodes route arguments before calling parseValue
             return customJson.decodeFromString(serializer, value)
         }
 
         override fun serializeAsValue(value: T): String {
-            // Navigation framework will URL-encode this string
-            return customJson.encodeToString(serializer, value)
+            // Navigation framework does not URL-encode this string, so encode it here to keep the
+            // route safe (JSON may contain reserved characters such as '/', '?', '#', '{', '"')
+            return Uri.encode(customJson.encodeToString(serializer, value))
         }
 
         override fun put(
