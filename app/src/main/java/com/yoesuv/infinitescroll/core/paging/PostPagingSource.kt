@@ -5,6 +5,7 @@ import androidx.paging.PagingState
 import com.yoesuv.infinitescroll.core.models.PostModel
 import com.yoesuv.infinitescroll.core.networks.NetworkResult
 import com.yoesuv.infinitescroll.core.networks.PostApiService
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
 
 /**
@@ -53,6 +54,8 @@ class PostPagingSource(
                     LoadResult.Error(Exception("Unexpected loading state"))
                 }
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             LoadResult.Error(e)
         }

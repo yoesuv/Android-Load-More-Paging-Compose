@@ -12,18 +12,16 @@ import com.yoesuv.infinitescroll.feature.paginglist.PagingListViewModel
  * Factory for creating ViewModels with dependencies
  */
 class ViewModelFactory : ViewModelProvider.Factory {
+    private val repository: PostRepository by lazy { PostRepositoryImpl(PostApiService()) }
+
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T =
         when {
             modelClass.isAssignableFrom(PagingListViewModel::class.java) -> {
-                val apiService = PostApiService()
-                val repository: PostRepository = PostRepositoryImpl(apiService)
                 PagingListViewModel(repository) as T
             }
 
             modelClass.isAssignableFrom(PagingGridViewModel::class.java) -> {
-                val apiService = PostApiService()
-                val repository: PostRepository = PostRepositoryImpl(apiService)
                 PagingGridViewModel(repository) as T
             }
 
@@ -33,11 +31,8 @@ class ViewModelFactory : ViewModelProvider.Factory {
         }
 
     companion object {
-        private var instance: ViewModelFactory? = null
+        private val factory: ViewModelFactory by lazy { ViewModelFactory() }
 
-        fun getInstance(): ViewModelFactory =
-            instance ?: synchronized(this) {
-                instance ?: ViewModelFactory().also { instance = it }
-            }
+        fun getInstance(): ViewModelFactory = factory
     }
 }

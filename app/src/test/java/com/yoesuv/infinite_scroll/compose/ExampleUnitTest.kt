@@ -1,4 +1,4 @@
-package com.yoesuv.infinitescroll.compose
+package com.yoesuv.infinite_scroll.compose
 
 import org.junit.Assert.assertEquals
 import org.junit.Test

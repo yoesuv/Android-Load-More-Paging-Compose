@@ -11,11 +11,12 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.yoesuv.infinite_scroll.compose.R
 
-const val FONT_SIZE = 18
+private const val TOP_BAR_TITLE_FONT_SIZE = 18
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -25,48 +26,31 @@ fun AppTopBar(
     navigateUp: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
-    if (canBack) {
-        TopAppBar(
-            modifier = modifier,
-            colors =
-                TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    titleContentColor = Color.White,
-                ),
-            title = {
-                Text(
-                    text = title,
-                    fontSize = FONT_SIZE.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.White,
-                )
-            },
-            navigationIcon = {
+    TopAppBar(
+        modifier = modifier,
+        colors =
+            TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.primary,
+                titleContentColor = MaterialTheme.colorScheme.onPrimary,
+            ),
+        title = {
+            Text(
+                text = title,
+                fontSize = TOP_BAR_TITLE_FONT_SIZE.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onPrimary,
+            )
+        },
+        navigationIcon = {
+            if (canBack) {
                 IconButton(onClick = navigateUp) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                        contentDescription = "back",
-                        tint = Color.White,
+                        contentDescription = stringResource(R.string.back),
+                        tint = MaterialTheme.colorScheme.onPrimary,
                     )
                 }
-            },
-        )
-    } else {
-        TopAppBar(
-            modifier = modifier,
-            colors =
-                TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    titleContentColor = Color.White,
-                ),
-            title = {
-                Text(
-                    text = title,
-                    fontSize = FONT_SIZE.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.White,
-                )
-            },
-        )
-    }
+            }
+        },
+    )
 }

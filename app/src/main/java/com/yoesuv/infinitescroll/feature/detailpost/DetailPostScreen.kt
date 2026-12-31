@@ -7,21 +7,19 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.yoesuv.infinite_scroll.compose.R
 import com.yoesuv.infinitescroll.core.models.PostModel
-import com.yoesuv.infinitescroll.core.theme.Grey50
 import com.yoesuv.infinitescroll.feature.widgets.AppTopBar
 
 @Composable
@@ -40,22 +38,21 @@ fun DetailPostScreen(
                 },
             )
         },
-        contentColor = Grey50,
     ) { innerPadding ->
         Column(
             modifier =
                 Modifier
                     .padding(innerPadding)
                     .fillMaxSize()
-                    .background(Color.White)
+                    .background(MaterialTheme.colorScheme.background)
+                    .verticalScroll(rememberScrollState())
                     .padding(16.dp),
         ) {
             Text(
-                "Id : ${post.id}",
+                stringResource(R.string.post_id, post.id),
                 style =
-                    TextStyle(
-                        color = Color.Black,
-                        fontSize = 14.sp,
+                    MaterialTheme.typography.bodyMedium.copy(
+                        color = MaterialTheme.colorScheme.onBackground,
                     ),
             )
             Spacer(modifier = Modifier.height(8.dp))
@@ -63,8 +60,7 @@ fun DetailPostScreen(
             Text(
                 text = post.title,
                 style =
-                    TextStyle(
-                        fontSize = 18.sp,
+                    MaterialTheme.typography.titleMedium.copy(
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary,
                     ),
@@ -75,9 +71,8 @@ fun DetailPostScreen(
             Text(
                 text = post.body,
                 style =
-                    TextStyle(
-                        fontSize = 14.sp,
-                        color = Color.Black,
+                    MaterialTheme.typography.bodyMedium.copy(
+                        color = MaterialTheme.colorScheme.onBackground,
                     ),
                 modifier = Modifier.fillMaxWidth(),
             )

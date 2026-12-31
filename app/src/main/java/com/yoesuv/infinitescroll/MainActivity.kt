@@ -36,6 +36,11 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+private val detailPostTypeMap =
+    mapOf(
+        typeOf<PostModel>() to CustomNavTypes.PostModelType,
+    )
+
 @Composable
 fun AppNavigation() {
     val navController = rememberNavController()
@@ -78,18 +83,12 @@ fun AppNavigation() {
         }
 
         composable<AppRoute.DetailPost>(
-            typeMap =
-                mapOf(
-                    typeOf<PostModel>() to CustomNavTypes.PostModelType,
-                ),
+            typeMap = detailPostTypeMap,
         ) { backStackEntry ->
             val handle = backStackEntry.savedStateHandle
             val route =
                 handle.toRoute<AppRoute.DetailPost>(
-                    typeMap =
-                        mapOf(
-                            typeOf<PostModel>() to CustomNavTypes.PostModelType,
-                        ),
+                    typeMap = detailPostTypeMap,
                 )
             DetailPostScreen(
                 navHost = navController,

@@ -2,12 +2,12 @@ package com.yoesuv.infinitescroll.feature.paginggrid
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -15,6 +15,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -50,18 +51,22 @@ fun PagingGridScreen(
             modifier =
                 Modifier
                     .padding(paddingValues = innerPadding)
-                    .fillMaxSize()
-                    .wrapContentSize(),
+                    .fillMaxSize(),
         ) {
-            items(pagingItems.itemCount) { index ->
+            items(
+                count = pagingItems.itemCount,
+                key = { index -> pagingItems.peek(index)?.id ?: "placeholder_$index" },
+            ) { index ->
                 val post = pagingItems[index]
                 ItemGridPost(
                     post = post,
                     modifier =
-                        Modifier.clickable {
-                            post?.let {
-                                navHost.navigate(AppRoute.DetailPost(it))
+                        if (post != null) {
+                            Modifier.clickable {
+                                navHost.navigate(AppRoute.DetailPost(post))
                             }
+                        } else {
+                            Modifier
                         },
                 )
             }
@@ -89,10 +94,19 @@ fun PagingGridScreen(
                                     .padding(16.dp),
                             contentAlignment = Alignment.Center,
                         ) {
-                            Text(
-                                "Error loading posts",
-                                color = MaterialTheme.colorScheme.error,
-                            )
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text(
+                                    text =
+                                        pagingItems.loadState.refresh.let { state ->
+                                            (state as? LoadState.Error)?.error?.message
+                                                ?: stringResource(R.string.error_loading_posts)
+                                        },
+                                    color = MaterialTheme.colorScheme.error,
+                                )
+                                TextButton(onClick = { pagingItems.retry() }) {
+                                    Text(stringResource(R.string.retry))
+                                }
+                            }
                         }
                     }
                 }
@@ -127,10 +141,19 @@ fun PagingGridScreen(
                                     .padding(16.dp),
                             contentAlignment = Alignment.Center,
                         ) {
-                            Text(
-                                "Error loading more posts",
-                                color = MaterialTheme.colorScheme.error,
-                            )
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text(
+                                    text =
+                                        pagingItems.loadState.append.let { state ->
+                                            (state as? LoadState.Error)?.error?.message
+                                                ?: stringResource(R.string.error_loading_more_posts)
+                                        },
+                                    color = MaterialTheme.colorScheme.error,
+                                )
+                                TextButton(onClick = { pagingItems.retry() }) {
+                                    Text(stringResource(R.string.retry))
+                                }
+                            }
                         }
                     }
                 }

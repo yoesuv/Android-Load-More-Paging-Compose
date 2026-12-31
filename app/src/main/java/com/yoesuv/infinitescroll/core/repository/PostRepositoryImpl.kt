@@ -28,7 +28,7 @@ class PostRepositoryImpl(
                 PagingConfig(
                     pageSize = DEFAULT_PAGE_SIZE,
                     enablePlaceholders = false,
-                    initialLoadSize = DEFAULT_PAGE_SIZE * 2,
+                    initialLoadSize = DEFAULT_PAGE_SIZE,
                 ),
             pagingSourceFactory = { PostPagingSource(apiService) },
         ).flow
